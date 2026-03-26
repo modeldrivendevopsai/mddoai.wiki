@@ -18,5 +18,11 @@ When a developer pushes code or opens a Pull Request, the pipeline automatically
 To change the minimum passing grade for test coverage, update the minimum value inside the jacocoTestCoverageVerification block at the bottom of the main/build.gradle file.
 * **File Location:** [`main/build.gradle`](https://github.com/modeldrivendevopsai/mddoai/blob/main/main/build.gradle)
 
+## Coverage reports
+- [E2E](https://modeldrivendevopsai.github.io/mddoai/e2eJacocoTestReport/html/)
+- [Integration](https://modeldrivendevopsai.github.io/mddoai/integrationJacocoTestReport/html/)
+- [Unit](https://modeldrivendevopsai.github.io/mddoai/unitJacocoTestReport/html/)
+- [Overall](https://modeldrivendevopsai.github.io/mddoai/test/html/index.html)
+
 ## Quick Links
 **[View the Live CI/CD Pipeline Here](https://github.com/modeldrivendevopsai/mddoai/actions)**
