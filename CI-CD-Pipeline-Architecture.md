@@ -14,5 +14,7 @@ When a developer pushes code or opens a Pull Request, the pipeline automatically
 4. **CLI Check (Native Docker Validation):** This is our core validation step. It runs the newly built Docker image natively (avoiding Docker-in-Docker issues), mounts our test directories via read/write volumes, and feeds it a sample `.swarch` model. It then runs a script to strictly verify that the correct `.gitlab-ci.yml` artifact was successfully generated in the output folder.
 5. **Coverage & Deployment:** Generates a Jacoco code coverage report (deployed to GitHub Pages) and pushes the final, validated Docker image to the GitHub Container Registry (GHCR).
 
+**Coverage Threshold:** To change the minimum passing grade for test coverage, update the minimum value inside the jacocoTestCoverageVerification block at the bottom of the main/build.gradle file.
+
 ## Quick Links
 **[View the Live CI/CD Pipeline Here](https://github.com/modeldrivendevopsai/mddoai/actions)**
