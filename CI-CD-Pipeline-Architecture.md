@@ -15,7 +15,7 @@ When a developer pushes code or opens a Pull Request, the pipeline automatically
 5. **Coverage & Deployment:** Generates a Jacoco code coverage report (deployed to GitHub Pages) and pushes the final, validated Docker image to the GitHub Container Registry (GHCR).
 
 ## Coverage Threshold:
-To change the minimum passing grade for test coverage, update the minimum value inside the jacocoTestCoverageVerification block at the bottom of the main/build.gradle file.
+To change the minimum passing grade for test coverage, update the minimum value inside the jacocoTestCoverageVerification block at the bottom of the main/build.gradle file. Threshold is set at 50%. And Overall coverage report comes at 58%.
 * **File Location:** [`main/build.gradle`](https://github.com/modeldrivendevopsai/mddoai/blob/main/main/build.gradle)
 
 ## Coverage reports
