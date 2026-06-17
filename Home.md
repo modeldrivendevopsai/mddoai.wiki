@@ -6,6 +6,7 @@ This wiki contains documentation and standards for the MDDOAI (Model-Driven Deve
 
 - **[Story Points Estimation Standard](Story-Points-Reference)** - Our team's approach to estimating task effort using story points
 - **[CI/CD Coverage](CI-CD-Pipeline-Architecture)**
+- **[Free APIs Models Assessment](Free-Model-APIs-Assessment-&-Limits)**
 
 ## About MDDOAI
 
