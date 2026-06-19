@@ -15,4 +15,3 @@
  
 **Recommended router priority:** Google AI Studio → Mistral → Cerebras → OpenRouter (DeepSeek R1) → Groq 
  
-kiro-gateway (Claude Quality)  Only when other AIs are struggling (for example 3+ agentic retries)
