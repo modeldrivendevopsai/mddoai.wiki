@@ -6,7 +6,7 @@ This is one of the two things the app can do. The other, "Add or update a CI/CD 
 
 ## The picture
 
-MDDOAI makes the pipeline in three steps. Each step is a conversion from one model to the next. A step needs a set of rules or a template, and these are plain files that belong to the platform.
+MDDOAI makes the pipeline in three steps. Each step is a conversion from one model to the next. A step needs a set of rules or a template, and these are plain files. The rules for step 1 are the same for every platform. The other files belong to one platform.
 
 ```mermaid
 flowchart TD
@@ -18,8 +18,10 @@ flowchart TD
         M1 --> S2(["Step 2: make the platform's own model"]) --> M2["Platform model"]
         M2 --> S3(["Step 3: write the pipeline file"]) --> M3["Pipeline file"]
     end
-    subgraph files ["Files that belong to the platform"]
+    subgraph shared ["The same for every platform"]
         F0["Rules for step 1<br/>swarch2pim.atl"]
+    end
+    subgraph files ["Files that belong to one platform"]
         F1["Rules for step 2<br/>transformation.atl"]
         F2["Template for step 3<br/>template.mtl"]
         F3["The platform's model description<br/>metamodel.ecore"]
@@ -69,7 +71,7 @@ Open the "Pipelines" tab in the sidebar, or the list on the pipelines screen. Cl
 
 ### Add a platform?
 
-A platform is a folder of four files. The files are listed in the picture above. You add a platform by committing its folder to the repository, in the platforms folder inside the data folder. The steps are in [Adding a platform](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/pipeline_generator/README.md#adding-a-platform).
+A platform is a folder of four files: `transformation.atl`, `template.mtl` and `metamodel.ecore` from the picture above, and a small `platform.json` with its name, its version and the name of the pipeline file. You add a platform by committing its folder to the repository, in the platforms folder inside the data folder. The rules for step 1 are not part of it, because every platform shares them. The steps are in [Adding a platform](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/pipeline_generator/README.md#adding-a-platform).
 
 ## Good to know
 
