@@ -49,7 +49,7 @@ There are three ways:
 - Choose **Browse** and pick a file from the workspace folder.
 - Choose **Upload** and pick a `.swarch` file from your PC.
 
-The workspace folder is the `workspace` folder inside the data folder. The data folder is set by `MDDOAI_DATA_DIR` in the environment's `config.env`. The app only reads from it and never writes to it.
+The workspace folder is the folder that `MDDOAI_WORKSPACE_DIR` names in the environment's `config.env`. You create it and put your models in it. The app only reads from it and never writes to it.
 
 Once the file is loaded, MDDOAI checks the model. If it finds problems, it lists them and the Generate button stays off. Fix the file and load it again.
 
@@ -71,7 +71,7 @@ Open the "Pipelines" tab in the sidebar, or the list on the pipelines screen. Cl
 
 ### Add a platform?
 
-A platform is a folder of four files: `transformation.atl`, `template.mtl` and `metamodel.ecore` from the picture above, and a small `platform.json` with its name, its version and the name of the pipeline file. You add a platform by committing its folder to the repository, in the platforms folder inside the data folder. The rules for step 1 are not part of it, because every platform shares them. The steps are in [Adding a platform](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/pipeline_generator/README.md#adding-a-platform).
+A platform is a folder of four files: `transformation.atl`, `template.mtl` and `metamodel.ecore` from the picture above, and a small `platform.json` with its name, its version and the name of the pipeline file. You add a platform by putting its folder in the platforms folder, the one `MDDOAI_PLATFORMS_DIR` names in `config.env`. To ship it with the repository, commit it under `ai/data/platforms`. The rules for step 1 are not part of it, because every platform shares them. The steps are in [Adding a platform](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/pipeline_generator/README.md#adding-a-platform).
 
 ## Good to know
 

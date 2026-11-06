@@ -1,9 +1,18 @@
 The team shares one virtual machine (VM) on Hetzner Cloud. It runs two copies of the app, called environments:
 
 - **Dev** is a developer's own copy. You reach it from your PC through VS Code and an SSH tunnel. The only way into the VM is SSH, and only from addresses on a list.
-- **Test** always runs the latest `main`. Listed GitHub users open it in a browser after a GitHub login. The VM connects out to Cloudflare, so no extra port is opened for it.
+- **Test** always runs the latest `main`, at **https://test1.mddoai.com**. Listed GitHub users open it in a browser after a GitHub login. The VM connects out to Cloudflare, so no extra port is opened for it.
 
 The VM is created and changed from code, not by hand. We use Terraform, a tool that builds cloud machines from files.
+
+## The environments at a glance
+
+| | Dev | Test |
+|---|---|---|
+| Address | `localhost` in your browser, on the dev environment's UI port, while you are connected to the VM | https://test1.mddoai.com |
+| Runs | The branch you check out in your clone on the VM | The newest commit of `main`, updated by itself |
+| Who gets in | Anyone with SSH access: an address on the firewall list and an SSH key | GitHub users on the `GITHUB_USERS` list, after a GitHub login |
+| Settings | `config.env` in the dev environment's folder on the VM | `config.env` in the Test folder on the VM |
 
 ## The picture
 
@@ -24,6 +33,10 @@ Ask the person who runs Terraform. They add your public IP address to the firewa
 3. While you are connected, open `localhost` in your browser, on the dev environment's UI port. The port is `UI_PORT` in the dev environment's `config.env`.
 
 More in [Connecting your PC](https://github.com/modeldrivendevopsai/mddoai/blob/main/infra/vm/README.md#connecting-your-pc) and [Opening the app](https://github.com/modeldrivendevopsai/mddoai/blob/main/infra/vm/README.md#opening-the-app).
+
+### Open Test?
+
+Go to https://test1.mddoai.com in your browser. You need no SSH and no VS Code. You see a sign-in page, so log in with GitHub. You get in only if your exact GitHub username is on the list. To get on it, see "Let someone log in to Test?" below. The login steps are in the [Test environment README](https://github.com/modeldrivendevopsai/mddoai/blob/main/infra/environments/test/README.md#how-it-works).
 
 ### See what Test is running?
 
@@ -46,6 +59,7 @@ Add their exact GitHub username to `GITHUB_USERS` in Test's `config.env` on the 
 - **Merging to `main` deploys to the VM.** Anyone who can merge can run code on it, so reviews matter.
 - **Runs and chats live in the app's memory.** A deploy or a restart clears them. See [chat_log.py](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/orchestrator/chat_log.py).
 - **Settings and secrets are not in git.** Each environment keeps them in files that git ignores, on the machine that runs it. Only blank templates are committed.
+- **Each environment names its own folders.** Its `config.env` has one setting for every folder the stack reads or keeps files in, such as the models, the platforms, the prompt configs and the generated pipelines. Dev and Test point at different folders, so they never share files. See [Where files live](https://github.com/modeldrivendevopsai/mddoai/blob/main/ai/README.md#where-files-live).
 - **A branch must contain the environments folder.** A branch older than the `infra/environments` folder needs `main` merged into it before you can start it on Dev.
 - **Your IP address changes.** SSH then times out. Run the connect script again, or ask the Terraform owner to update the list.
 - **Dev and Test are separate.** Each has its own containers and data, because the Compose project is named after the folder.
